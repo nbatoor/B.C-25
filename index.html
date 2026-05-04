@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <Title>Document</Title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    input, button { margin: 5px; padding: 5px; }
+  </style>
+</head>
+<body>
+
+<h2>Bank App</h2>
+
+<input type="number" id="amount" placeholder="Enter amount">
+<br>
+<button onclick="addIncome()">Add Income</button>
+<button onclick="addExpense()">Add Expense</button>
+
+<h3 id="balance">Balance: 0</h3>
+
+<script>
+let balance = 0;
+
+function addIncome() {
+  let amt = Number(document.getElementById("amount").value);
+  balance += amt;
+  update();
+}
+
+function addExpense() {
+  let amt = Number(document.getElementById("amount").value);
+  balance -= amt;
+  update();
+}
+
+function update() {
+  document.getElementById("balance").innerText = "Balance: " + balance;
+}
+</script>
+
+</body>
+</html>
